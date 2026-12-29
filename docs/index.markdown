@@ -97,7 +97,7 @@ Below, I've put together a collection of data cuts that I think are interesting 
 
 <h4 id="data-basics">The Basics</h4>
 
-The Leadville Trail 100 started in 1983 with 10 finishers; in 2026, it had 387.[^3] That's a 39x increase in finishers in roughly as many years—and assuming the DNF rate has remained approximately constant, which I think is likely, ditto for the number of entrants. But the race's growth trajectory has been far from steady, with just two periods of rapid growth: 1) 1987-1988, which brought participation to levels that lasted through 2008; and 2) 2009-2010, which brought participation to modern-day levels. What happened in 2009 and 2010? These years follow on the heels of the financial crisis, so it's possible that recently unemployed bankers took up ultra running; much more salient, however, is that on May 5th, 2009, Christopher McDougall published _Born to Run_.
+The Leadville Trail 100 started in 1983 with 10 finishers; in 2026, it had 387.[^3] That's a 39x increase in finishers in roughly as many years. But the race's growth trajectory has been far from steady, with just two periods of rapid growth: 1) 1987-1988, which brought participation to levels that lasted through 2008; and 2) 2009-2010, which brought participation to modern-day levels. What happened in 2009 and 2010? These years follow on the heels of the financial crisis, so it's possible that recently unemployed bankers took up ultra running; much more salient, however, is that on May 5th, 2009, Christopher McDougall published _Born to Run_.
 
 ![Finishers by year, showing a 39x increase from 1983 to 2026.]({{"images/finishers_by_year.png" | relative_url }})
 
@@ -150,6 +150,8 @@ A few features of the traditional course stand out to me.
 * Third, uphills bring out performance differences. The interquartile range (IQR) of the four splits leading up to Hope Pass hovers roughly between 2:00 and 2:30. I've heard Leadville described as a road race for the first 40 miles, and this data goes some way towards supporting that characterization. Once runners begin to ascend, however, the IQR widens to nearly 5:00 and we see the spread increase as well between the Q3 and the upper fence and Q1 and the lower fence.
 * Fourth, we can see Hope Pass reflected in every split that follows. The IQR of the last four splits, which runners hit once they descend Hope Pass, hovers around 3:00, a 25% to 50% increase compared to the IQR of the first four splits.
 
+<script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+<script charset="utf-8" src="https://cdn.plot.ly/plotly-3.4.0.min.js" integrity="sha256-KEmPoupLpFyGMyGAiOsiNDbKDKAvxXAn/W+oQa0ZAfk=" crossorigin="anonymous"></script>
 {% include graphs/split_paces_2019_latest.html %}
 
 On a more practical note—and as requested by a runner—we can also look at splits by target hour.
@@ -164,13 +166,13 @@ And as above, here's a more functional view by target time.
 
 {% include course_views.html graph="cumulating_paces_by_target_time" %}
 
-We can also look at splits from the angle of DNFs. Below, we chart out the overall DNF rate (top subplot) and the split-to-split DNF rate (bottom subplot) as a function of aid station. The observant reader will notice that the DNF rate does not <a href="https://mathworld.wolfram.com/MonotoneDecreasing.html" target="_blank">decrease monotonically</a>, which is a result of dirty data, discussed in the next section.
+We can also look at splits from the angle of DNFs. Below, we chart out the overall DNF rate (top subplot) and the split-to-split DNF rate (bottom subplot) as a function of aid station. If a runner is missing a split but shows up at a later aid station or at the finish, I've counted them as having made it through the earlier one.
 
-The bottom subplot estimates the number of runners who DNF'd between aid station A and B as a percentage of the number of runners still active at aid station A. A missed split can look like a DNF. E.g., in 2019 nearly 20% of the runners who were still active at 56.5 miles had DNF'd by the time they came into mile 62.5. While I would have expected this chart to have less year-to-year variation, it's at least not surprising to see that, on the traditional course, some of the highest split-to-split DNF rates occur at miles 43.5, 50, 56.5, and 62.5—i.e., in the stretch of trail seven miles before and 12 miles after the half-way turnaround and Hope Pass.
+The bottom subplot estimates the number of runners who DNF'd between aid station A and B as a percentage of the number of runners still active at aid station A. E.g., in 2019 roughly 13% of the runners who were still active at 56.5 miles had DNF'd by the time they came into mile 62.5. While I would have expected this chart to have less year-to-year variation, it's at least not surprising to see that, on the traditional course, some of the highest split-to-split DNF rates occur at miles 43.5, 50, 56.5, and 62.5—i.e., in the stretch of trail seven miles before and 12 miles after the half-way turnaround and Hope Pass.
 
 {% include graphs/dnfs_finishers_drop_by_split.html %}
 
-Finally, we can take a closer look at what happens on the trail by examining how often runners change ranks, i.e., pass each other. The table below examines finisher-only split-to-split rank differences from 2019 through 2026. As column four indicates, roughly 90% or more of runners are passing someone or being passed _each and every split_. In general, the movement isn't large, with runner ranks changing on average between eight and 26 places. Perhaps somewhat surprisingly, there is substantial movement in ranks all the way up through the final split.[^7] (Note that on small screens the table scrolls.)
+Finally, we can take a closer look at what happens on the trail by examining how often runners change ranks, i.e., pass each other. The table below examines finisher-only split-to-split rank differences from 2019 through 2026. As column four indicates, roughly 90% or more of runners are passing someone or being passed _each and every split_. In general, the movement isn't large, with runner ranks changing on average between seven and 26 places. Perhaps somewhat surprisingly, there is substantial movement in ranks all the way up through the final split.[^7] (Note that on small screens the table scrolls.)
 
 {% include rank_table.html %}
 
@@ -219,4 +221,4 @@ A quick Google search shows a few similar projects, linked below. If you know of
 [^4]: Technically splits data goes back to 2017, but 2017 and 2018 data is messy, so I've chosen to exclude it from these views. It's also worth noting that in the pace plots for 2019 through 2025 I've normalized aid station distances based on the predominant distances in the sample—e.g., in 2024 Half Pipe In is reported as being located at 70.3, whereas in all prior years it is reported at 71.1, so 71.1 is the value that I show on the x axis. In 2026 the <a href="https://www.leadvilleraceseries.com/run/leadvilletrail100run/" target="_blank">Willow Fire reroute</a> changed the aid stations around Turquoise Lake, so I've shown the 2026 distances as reported and kept 2026 separate in the target-time plots and rank table. All split paces, however, use the reported distance for the given year, without normalization.
 [^5]: The lower and upper fences are positioned at &#177; 1.5x the interquartile range (75th percentile - 25 percentile).
 [^6]: This assumes—I think reasonably—that whatever passing goes on does not materially affect where a runner is relative to the rest of the pack. E.g., this assumes that the runners we identified as fast and median at 12.8 miles are roughly still near the lower fence and the median at mile 87.8.
-[^7]: There is undoubtedly some noise in these figures—e.g., I find it unlikely that someone jumped 335 places—but they should be correct at least directionally.
+[^7]: There is undoubtedly some noise in these figures, but they should be correct at least directionally.
