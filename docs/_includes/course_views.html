@@ -1,0 +1,30 @@
+<div class="course-views" markdown="0">
+  <label>Course
+    <select>
+      <option>2019–2025</option>
+      <option>2026 reroute</option>
+    </select>
+  </label>
+  <div>{% include graphs/{{ include.graph }}.html %}</div>
+  <div hidden>{% include graphs/{{ include.graph }}_2026.html %}</div>
+  <script>
+    (function (container) {
+      const select = container.querySelector('select');
+      const views = container.querySelectorAll(':scope > div');
+      function showCourse() {
+        views.forEach((view, i) => { view.hidden = i !== select.selectedIndex; });
+        const view = views[select.selectedIndex];
+        const plot = view.querySelector('.plotly-graph-div');
+        if (plot && window.Plotly) Plotly.Plots.resize(plot);
+        if (view.querySelector('table') && window.jQuery && $.fn.dataTable) {
+          $(view).find('table.dataTable').DataTable().columns.adjust();
+        }
+      }
+      select.addEventListener('change', showCourse);
+      // A browser can restore the selected course on back navigation.
+      window.addEventListener('pageshow', () => {
+        if (views[select.selectedIndex].hidden) showCourse();
+      });
+    })(document.currentScript.parentElement);
+  </script>
+</div>
